@@ -85,8 +85,8 @@ static __global__ void flash_attn_ext_vec(
 #endif // RDNA
     constexpr int nthreads_V_q  = (D/4 < 32 ? D/4 : 32);
 #else
-    constexpr int nthreads_KQ_q = (D/4 < 32 ? D/4 : 32);
     constexpr int nthreads_V_q  = (D/4 < 32 ? D/4 : 32);
+    constexpr int nthreads_KQ_q = type_K == GGML_TYPE_F8_E4M3 ? nthreads_V_q : (type_K == GGML_TYPE_Q8_0 ? 8 : 4);
 #endif // GGML_USE_HIP
 
     constexpr int nthreads    = ggml_cuda_fattn_vec_get_nthreads_device();
